@@ -1,74 +1,41 @@
-# Computational Efficiency Reporting Gaps in Deep Learning for Time Series Forecasting: A Systematic Review of 202 Studies and Implications for Industrial Deployment
+# Computational Efficiency Reporting in Deep Learning for Time Series Forecasting: A PRISMA 2020 Systematic Review of 286 Studies and Implications for Applied AI Deployment
 
-**PRISMA-compliant systematic review** examining computational efficiency (FLOPs, latency, memory, energy, carbon footprint, etc.) in deep learning models for time series forecasting.
+This dataset contains the research materials and results of a PRISMA 2020-compliant systematic review examining computational-efficiency reporting in deep learning-based time series forecasting studies published between January 2018 and June 2026.
 
-- **Initial search**: 2640+ records  
-- **Final included for full-text review**: 202 studies  
-- **AI-assisted screening**: Three models (`gpt-4o-mini`, `deepseek-v4-flash`, `qwen-3.6`) with human validation
+The review identified 2,644 records from Scopus, IEEE Xplore, and citation chaining. After deduplication, screening, and full-text assessment, 286 peer-reviewed studies were included. Of these, 202 studies reported at least one extractable quantitative computational-efficiency metric, while 84 studies provided no such metric.
 
----
+The review characterizes reporting practices for training time, inference latency, parameter count, peak memory usage, FLOPs/MACs, model file size, energy consumption, and carbon footprint. It also examines reporting patterns across application domains and deep learning architecture families, assesses temporal trends in reporting completeness, and investigates the relationship between predictive accuracy and computational efficiency.
 
-## Protocol Information
+The findings indicate that computational-efficiency reporting remains incomplete and inconsistent across the deep learning time series forecasting literature. Training time and inference latency are reported more frequently than energy consumption, carbon footprint, memory usage, FLOPs/MACs, and model file size. No statistically significant improvement in reporting completeness over time, or significant differences across application domains and architecture families, were identified.
 
-- **Version**: 1.4 (Updated: 2026-07-09)
-- **Registration**: OSF (link will be added)
-- **Authors**: Ali Shahzadi¹, Hamid Reza Deihimfar¹
-- **Affiliation**: Faculty of Electrical and Computer Engineering, Semnan University, Iran
-- **DOI (Protocol)**: Will be added after Zenodo upload
+To support reproducibility and applied deployment, the study proposes a two-tier computational-efficiency reporting framework that distinguishes minimum reporting requirements from recommended metrics for deployment feasibility and sustainability assessment. The framework is particularly relevant to energy systems, transportation, finance, healthcare, industrial control, edge intelligence, and other resource-constrained applications.
 
----
+## Methodological Features
 
-## Repository Contents
+- PRISMA 2020-compliant systematic review methodology
+- Registration on Zenodo: [10.5281/zenodo.21097918](https://doi.org/10.5281/zenodo.21097918)
+- Searches conducted in Scopus and IEEE Xplore, supplemented by citation chaining
+- AI-assisted title, abstract, and keyword screening
+- Independent screening support from Claude-Opus-4.8, GPT-4o-mini, and DeepSeek-V4-Flash
+- Custom reporting and reproducibility quality-assessment framework
+- Structured extraction of computational-efficiency and deployment-relevant metrics
+- Quantitative analysis of reporting prevalence, temporal trends, domain differences, and architecture differences
+- Accuracy–efficiency trade-off analysis where extractable data were available
 
-- `/protocol/` — Full protocol document (PDF + DOCX)
-- `/data/` — Screening results and extracted data
-- `/code/` — Python scripts for AI-assisted screening and analysis
-- `/supplementary/` — Search strings, PRISMA checklist, quality assessment form, data dictionary
-- `/figures/` — PRISMA flow diagram and other visualizations (will be added)
+## Contents
 
----
+- Manuscript and systematic-review documentation
+- Search strategies and Boolean queries
+- Screening and eligibility records
+- Data-extraction templates
+- Computational-efficiency reporting taxonomy
+- Quality-assessment and reproducibility rubric
+- AI-assisted screening prompts and validation procedures
+- PRISMA flow and checklist materials
+- Summary tables and quantitative analysis outputs
 
-## Data Files
+This dataset provides a transparent and reproducible evidence base for evaluating computational-efficiency reporting practices in deep learning time series forecasting and for improving the assessment of deployment feasibility in applied artificial intelligence research.
 
-- `screening_results_full.xlsx` — Complete screening results from 3 AI models
-- `included_studies_public.csv` — **Public version** (bibliographic information only)
-- `data_dictionary.md` — Description of all variables
-- `FINAL_FULLTEXT_ARTICLES.xlsx` — List of 202 studies selected for full-text review
-
----
-
-## Data Availability
-
-The **full extracted dataset** (detailed accuracy and efficiency metrics for 202 studies) will be made publicly available in this repository and on OSF **upon acceptance of the manuscript**.
-
-**Currently available**:
-- A public version containing only bibliographic information and basic metadata (`included_studies_public.csv`).
-
-The complete dataset (including RMSE, FLOPs, parameters, latency, energy consumption, hardware details, etc.) is available upon reasonable request to the corresponding author or after publication.
-
----
-
-## Reproducibility
-
-- All AI screening was performed using documented prompts and three models (`gpt-4o-mini`, `deepseek-v4-flash`, `qwen-3.6`).
-- Human validation and inter-rater reliability (Cohen’s kappa) were applied.
-- Full search strings, data extraction form, and quality assessment checklist are provided in `/supplementary/`.
-- See `/code/README.md` for setup and usage instructions.
-
----
-
-## Citation (Protocol)
-
-Deihimfar, H. R., & Shahzadi, A. (2026). Beyond Accuracy: A Systematic Review of Computational Efficiency in Deep Learning Models for Time Series Forecasting – Protocol v1.4. OSF. [DOI will be added]
-
----
-
-## License
-
-This repository is licensed under **CC BY 4.0** (Attribution 4.0 International).
-
-You are free to share and adapt the material as long as you give appropriate credit.
-
----
-
-**Last updated:** 26 June 2026
+**Lead author:** Hamid Reza Deihimfar, University of Semnan  
+**Registration:** Zenodo, DOI [10.5281/zenodo.21097918](https://doi.org/10.5281/zenodo.21097918)  
+**Study period:** January 2018–June 2026

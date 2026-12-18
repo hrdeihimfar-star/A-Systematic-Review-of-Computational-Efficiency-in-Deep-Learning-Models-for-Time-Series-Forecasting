@@ -1,41 +1,39 @@
-# Computational Efficiency Reporting in Deep Learning for Time Series Forecasting: A PRISMA 2020 Systematic Review of 286 Studies and Implications for Applied AI Deployment
+# Computational-efficiency reporting in deep-learning time-series forecasting
 
-This dataset contains the research materials and results of a PRISMA 2020-compliant systematic review examining computational-efficiency reporting in deep learning-based time series forecasting studies published between January 2018 and June 2026.
+This repository contains a **partial reproducibility package** for a systematic review of reporting practices. It describes the retained review corpus, not all literature in the field. The retained flow reports 286 eligible studies, including 202 with at least one extractable quantitative efficiency measure and 84 without one. The existing workbook covers the 202-study subset only.
 
-The review identified 2,644 records from Scopus, IEEE Xplore, and citation chaining. After deduplication, screening, and full-text assessment, 286 peer-reviewed studies were included. Of these, 202 studies reported at least one extractable quantitative computational-efficiency metric, while 84 studies provided no such metric.
+## What can be reproduced?
 
-The review characterizes reporting practices for training time, inference latency, parameter count, peak memory usage, FLOPs/MACs, model file size, energy consumption, and carbon footprint. It also examines reporting patterns across application domains and deep learning architecture families, assesses temporal trends in reporting completeness, and investigates the relationship between predictive accuracy and computational efficiency.
+| Output | Input and evidence level |
+|---|---|
+| Publication-year counts (`publication_year_counts.csv`, `year_trend.png`) | Calculated directly from the 202 bibliographic workbook rows. The 2026 window is partial under the reported June 15 cutoff. These are not annual metric reporting rates. |
+| Reporting rates and efficiency-reporting status | Arithmetic on the retained manuscript tallies in `data/manuscript_aggregates.json`; no study-level verification. Rates for accuracy indicators use only the 202-study denominator. Computational and environmental rates are supplied for both denominators as reported in the manuscript. |
+| Code and data availability | Arithmetic and figure redraw from four mutually exclusive retained counts in `data/manuscript_aggregates.json`; no independent availability audit. “Neither reported” does not establish unavailability. |
+| Study-selection flow | Arithmetic checks and figure redraw from aggregate counts only. Original database execution and per-source counts are not verified. |
 
-The findings indicate that computational-efficiency reporting remains incomplete and inconsistent across the deep learning time series forecasting literature. Training time and inference latency are reported more frequently than energy consumption, carbon footprint, memory usage, FLOPs/MACs, and model file size. No statistically significant improvement in reporting completeness over time, or significant differences across application domains and architecture families, were identified.
+Counts are counts of studies or records as defined in each output. Reporting rates do not compare measured model performance. The PNGs are reproducible redraws, not pixel-identical publisher artwork. See [evidence and limitations](docs/evidence.md) and [documentary search variants](docs/search-variants.md).
 
-To support reproducibility and applied deployment, the study proposes a two-tier computational-efficiency reporting framework that distinguishes minimum reporting requirements from recommended metrics for deployment feasibility and sustainability assessment. The framework is particularly relevant to energy systems, transportation, finance, healthcare, industrial control, edge intelligence, and other resource-constrained applications.
+## Run locally
 
-## Methodological Features
+Tested on Python 3.11. From the repository root, with a new virtual environment:
 
-- PRISMA 2020-compliant systematic review methodology
-- Registration on Zenodo: [10.5281/zenodo.21097918](https://doi.org/10.5281/zenodo.21097918)
-- Searches conducted in Scopus and IEEE Xplore, supplemented by citation chaining
-- AI-assisted title, abstract, and keyword screening
-- Independent screening support from Claude-Opus-4.8, GPT-4o-mini, and DeepSeek-V4-Flash
-- Custom reporting and reproducibility quality-assessment framework
-- Structured extraction of computational-efficiency and deployment-relevant metrics
-- Quantitative analysis of reporting prevalence, temporal trends, domain differences, and architecture differences
-- Accuracy–efficiency trade-off analysis where extractable data were available
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python scripts/reproduce.py
+python -m unittest discover -s tests -v
+```
 
-## Contents
+Use `python scripts/reproduce.py --tables-only --output build/tables` to make only CSVs and the provenance record. A normal run creates six CSVs, four PNGs and `provenance.json` under `build/`. Use a fresh output directory when switching modes; existing files are not removed. No database credentials, API calls, or LLM access are used by the scripts. `provenance.json` records SHA-256 hashes of both inputs.
 
-- Manuscript and systematic-review documentation
-- Search strategies and Boolean queries
-- Screening and eligibility records
-- Data-extraction templates
-- Computational-efficiency reporting taxonomy
-- Quality-assessment and reproducibility rubric
-- AI-assisted screening prompts and validation procedures
-- PRISMA flow and checklist materials
-- Summary tables and quantitative analysis outputs
+## Repository layout
 
-This dataset provides a transparent and reproducible evidence base for evaluating computational-efficiency reporting practices in deep learning time series forecasting and for improving the assessment of deployment feasibility in applied artificial intelligence research.
+- `data/included_studies_public.xlsx`: existing bibliographic workbook, unchanged.
+- `data/manuscript_aggregates.json`: transcribed aggregate figures used in the revised manuscript; not a per-study extraction table.
+- `scripts/reproduce.py`: input checks, tables and figure redraws.
+- `tests/`: automated checks for counts, denominators, outputs and fail-closed validation.
+- `docs/`: evidence provenance, exclusions, and documentary search variants.
+- `code/`: legacy files preserved for history only. `calculate_quality_score` is **not** a validated reconstruction of historical scoring and cannot be used with the bibliographic workbook for that purpose. `screening_gpt4o.py` is an empty placeholder, not an executable reconstruction of screening. Neither is used in this package.
 
-**Lead author:** Hamid Reza Deihimfar, University of Semnan  
-**Registration:** Zenodo, DOI [10.5281/zenodo.21097918](https://doi.org/10.5281/zenodo.21097918)  
-**Study period:** January 2018–June 2026
+The repository does not substantiate annual trends, domain or architecture comparisons, bootstrap score intervals, or accuracy–efficiency trade-offs. It does not provide dated execution logs, original exports, screening decisions, a harmonized extraction table, or a verified historical scoring implementation. A rerun would constitute new evidence, not proof of the historical search.

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source": "Transcribed from the revised manuscript: PRISMA Study-Selection Flow and Results reporting tables; not a reconstruction of study-level evidence.",
+  "flow": {
+    "identified": 2644,
+    "prescreen_retractions": 3,
+    "screened": 2641,
+    "screening_exclusions": 2291,
+    "full_text_assessed": 350,
+    "full_text_exclusions": 64,
+    "not_peer_reviewed_empirical_or_eligible_venue": 42,
+    "insufficient_information": 22,
+    "eligible": 286,
+    "efficiency_subset": 202,
+    "no_extractable_efficiency": 84
+  },
+  "artifacts": {"both": 17, "code_only": 32, "dataset_only": 82, "neither_reported": 71},
+  "metrics": [
+    ["accuracy", "Best-performing model", 196],
+    ["accuracy", "Other accuracy metrics", 188],
+    ["accuracy", "MAE", 144],
+    ["accuracy", "RMSE", 101],
+    ["accuracy", "MAPE or sMAPE", 59],
+    ["efficiency", "Training time", 151],
+    ["efficiency", "Hardware configuration", 148],
+    ["efficiency", "Software framework", 141],
+    ["efficiency", "Inference or prediction latency", 123],
+    ["efficiency", "Computational complexity / Big-O", 115],
+    ["efficiency", "Trainable parameters", 101],
+    ["efficiency", "Peak memory usage", 57],
+    ["efficiency", "FLOPs / MACs", 49],
+    ["efficiency", "Model storage size", 34],
+    ["environment", "Energy consumption", 22],
+    ["environment", "Carbon footprint", 8],
+    ["environment", "GPU or CPU hours", 5]
+  ]
+}
